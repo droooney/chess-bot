@@ -5,7 +5,7 @@ import * as http from 'http';
 import * as qs from 'qs';
 import 'colors';
 
-import Bot from '../build/Release/addon.node';
+import { Bot as BotType, default as addon } from '../build/Release/addon.node';
 import Game from './Game';
 import {
   LichessChallenge,
@@ -19,6 +19,10 @@ import Utils, { Color } from './Utils';
 interface Stream<T> extends AsyncIterable<T> {
   close(): void;
 }
+
+const { default: Bot } = addon;
+
+type Bot = BotType;
 
 export default class LichessBot {
   token: string;
